@@ -451,7 +451,9 @@ Batch_Exec リポジトリの [docs/other/proxy/](https://github.com/Hide369/Bat
 vLLM関係の文書（旧 `docs/vllm/` の4本）も Batch_Exec リポジトリの [docs/other/vllm/](https://github.com/Hide369/Batch_Exec/tree/main/docs/other/vllm) へ移した。
 GB10のデスクトップに直接キーボードを繋いで使うとき、テキスト欄で日本語が打てないのは
 IMEが未導入だからである。その手当ては
-[docs/gb10-japanese-input.md](docs/gb10-japanese-input.md) にある。
+[docs/gb10-japanese-input.md](docs/gb10-japanese-input.md) にある。エディターでは打てるのに
+ブラウザーでは打てない、再起動すると戻る、という場合は
+[docs/gb10-japanese-input-browser.md](docs/gb10-japanese-input-browser.md) を見る。
 
 再開するときに最初に当たるのはここである。**`.env` の `OLLAMA_HOST` にvLLMのURLを
 入れても動かない。** このアプリは `ingest/chat.py` が `/api/chat`、
