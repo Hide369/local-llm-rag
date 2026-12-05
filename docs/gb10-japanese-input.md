@@ -166,6 +166,10 @@ GNOMEとfcitx5の版の組み合わせで変わるので、両方試して動く
 - **本リポジトリのStreamlit画面**：ブラウザーの上で動くので、ブラウザーでIMEが効けば
   打てる。GB10のChromeで打てないなら上のフラグを、手元のWindowsのブラウザーで
   開いているならGB10側の設定は無関係である。
+- **ブラウザー（Firefox / Chrome / Chromium）全般と、再起動で戻る場合**：
+  [gb10-japanese-input-browser.md](gb10-japanese-input-browser.md) にまとめた。
+  GNOME では 3節B の `/etc/environment` に `GTK_IM_MODULE=fcitx` を書く方法が
+  Fcitx 公式の推奨と食い違うので、fcitx5 を選んだ場合もそちらを先に読むこと。
 
 ## 5. 動作確認
 
@@ -206,7 +210,8 @@ x86_64機で集めた`.deb`は入らない。`dpkg --print-architecture` が `ar
 |---|---|---|
 |`半角/全角` キーを押しても何も起きない|英語配列扱い、またはキー割り当てが無い|`Super`+`Space`（ibus）/ `Ctrl`+`Space`（fcitx5）で切り替える。`mozc_tool --mode=config_dialog` でキーを割り当て直す|
 |再ログインしたのにIMEが出ない|`im-config` の選択が入っていない／ibusとfcitx5が両方入っている|`im-config -l` で確認し、`im-config -n <一つだけ>`、ログアウトして入り直す|
-|端末では打てるがVS Code / Chromeで打てない|WaylandでElectronがIMEを掴んでいない|[4節](#4-アプリごとのはまりどころ)のフラグ。駄目ならXWaylandで起動|
+|端末では打てるがVS Code / Chromeで打てない|WaylandでElectronがIMEを掴んでいない|[4節](#4-アプリごとのはまりどころ)のフラグ。駄目ならXWaylandで起動。ブラウザーは[gb10-japanese-input-browser.md](gb10-japanese-input-browser.md)|
+|再起動すると打てなくなる|設定がその場限りの場所（端末の `export`、手で起動したIME、端末から付けた起動フラグ）にある|[gb10-japanese-input-browser.md の4節](gb10-japanese-input-browser.md#4-恒久化再起動しても戻らないようにする)|
 |変換候補の窓が出ず、ローマ字がそのまま入る|アプリがIMEに繋がっていない|`fcitx5-diagnose`、または`GTK_IM_MODULE`の有無を切り替えて再ログイン|
 |日本語が □（豆腐）になる|日本語フォントが無い|`sudo apt install fonts-noto-cjk`|
 |SSH越しに日本語が化ける|リモート側の`LANG`が英語|`export LANG=ja_JP.UTF-8`、または`SendEnv`/`AcceptEnv`で送る|
